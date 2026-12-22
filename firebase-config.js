@@ -1,6 +1,6 @@
 // Firebase Web App configuration for Mollapara Samiti
 window.SAMITI_FIREBASE_CONFIG = {
-  apiKey: "AIzaSyCJtg5FTNQPMK16Ur0NmwbLkLLlaPOtz0",
+  apiKey: "AIzaSyCJtg5FTNQPMK16Ur0dNmwbLkLLlaPOtz0",
   authDomain: "mollapara-samiti.firebaseapp.com",
   projectId: "mollapara-samiti",
   storageBucket: "mollapara-samiti.firebasestorage.app",
