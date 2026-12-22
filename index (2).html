@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>মোল্লাপাড়া অটো ইজি বাইক সমিতি</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1b5e20;
+      --primary-light: #2e7d32;
+      --accent: #f9a825;
+      --bg: #f4f7f5;
+      --card-bg: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      padding: 2.5rem 1rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    header h1 { font-size: 2rem; margin-bottom: 0.4rem; }
+    header p { font-size: 1.05rem; opacity: 0.92; }
+    .container {
+      max-width: 900px;
+      margin: -1.5rem auto 2.5rem;
+      padding: 0 1rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      padding: 1.25rem;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border-bottom: 4px solid var(--primary-light);
+    }
+    .stat-card h3 { font-size: 1rem; color: var(--muted); margin-bottom: 0.3rem; }
+    .stat-card p { font-size: 1.35rem; font-weight: 700; color: var(--primary); }
+    .section {
+      background: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .section h2 {
+      font-size: 1.35rem;
+      color: var(--primary);
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .notice-card {
+      background: #f9fafb;
+      border-left: 4px solid var(--accent);
+      padding: 1rem 1.2rem;
+      margin-bottom: 0.9rem;
+      border-radius: 6px;
+    }
+    .notice-date { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.25rem; }
+    .notice-title { font-size: 1.1rem; font-weight: 600; color: var(--text); margin-bottom: 0.3rem; }
+    .rules-list { padding-left: 1.2rem; }
+    .rules-list li { margin-bottom: 0.5rem; }
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 0.65rem 1.25rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+    .btn:hover { background: var(--primary-light); }
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid #e5e7eb;
+    }
+    .loading { color: var(--muted); font-style: italic; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>মোল্লাপাড়া অটো ইজি বাইক সমিতি</h1>
+    <p>নিরাপদ, সুশৃঙ্খল ও ডিজিটাল পরিবহন সেবা</p>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <div class="stat-card">
+        <h3>রুটসমূহ</h3>
+        <p>সদর • বাজার • স্টেশন</p>
+      </div>
+      <div class="stat-card">
+        <h3>অফিস সময়</h3>
+        <p>সকাল ৮:০০ – রাত ৮:০০</p>
+      </div>
+      <div class="stat-card">
+        <h3>মাসিক চাঁদা</h3>
+        <p>৫০০ টাকা</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <h2>📢 সর্বশেষ নোটিশ বোর্ড</h2>
+      <div id="notice-board">
+        <p class="loading">নোটিশ লোড হচ্ছে...</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>📋 সমিতির সাধারণ নিয়মাবলী</h2>
+      <ul class="rules-list">
+        <li>প্রতি মাসের ১৫ তারিখের মধ্যে নির্ধারিত মাসিক চাঁদা পরিশোধ করতে হবে।</li>
+        <li>নির্ধারিত স্ট্যান্ড ও লাইনের বাইরে গাড়ি পার্কিং করা সম্পূর্ণ নিষেধ।</li>
+        <li>যাত্রীদের সাথে সর্বদা শালীন ও ভদ্র আচরণ বজায় রাখতে হবে।</li>
+        <li>নতুন গাড়ি বা সদস্য যুক্ত করতে সমিতির অফিসে প্রয়োজনীয় কাগজপত্র জমা দিতে হবে।</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>📞 যোগাযোগ</h2>
+      <p><strong>অফিস:</strong> মোল্লাপাড়া অটো স্ট্যান্ড, প্রধান সড়ক।</p>
+      <p><strong>জরুরি প্রয়োজনে:</strong> সভাপতি / সাধারণ সম্পাদকের সাথে সরাসরি অফিসে যোগাযোগ করুন।</p>
+      <a class="btn" href="#notice-board">নোটিশ আবার দেখুন</a>
+    </section>
+  </main>
+
+  <footer>
+    &copy; ২০২৬ মোল্লাপাড়া অটো ইজি বাইক সমিতি | সর্বস্বত্ব সংরক্ষিত
+  </footer>
+
+  <script>
+    // নিচের লিংকের জায়গায় আপনার Google Apps Script থেকে পাওয়া Web App URL-টি বসান
+    const scriptURL = "YOUR_WEB_APP_URL_HERE";
+
+    // URL সেট করা না থাকলে নমুনা নোটিশ দেখাবে যাতে পেজটি সুন্দর দেখায়
+    const fallbackNotices = [
+      {
+        date: "2026-12-18",
+        title: "স্ট্যান্ডের শৃঙ্খলা বজায় রাখা",
+        details: "মোল্লাপাড়া বাজারে নির্ধারিত লাইনের বাইরে গাড়ি পার্কিং করা থেকে বিরত থাকুন।"
+      },
+      {
+        date: "2026-12-10",
+        title: "ডিসেম্বর মাসের চাঁদা জমা",
+        details: "সকল সদস্যকে আগামী ১৫ তারিখের মধ্যে ডিসেম্বর মাসের ৫০০ টাকা চাঁদা পরিশোধ করার জন্য অনুরোধ করা হচ্ছে।"
+      },
+      {
+        date: "2026-12-01",
+        title: "মাসিক সাধারণ সভা",
+        details: "আগামী শুক্রবার বিকাল ৪টায় সমিতির অফিসে মাসিক সাধারণ সভা অনুষ্ঠিত হবে।"
+      }
+    ];
+
+    function renderNotices(list) {
+      const board = document.getElementById("notice-board");
+      board.innerHTML = "";
+      if (!list || list.length === 0) {
+        board.innerHTML = "<p>বর্তমানে কোনো নতুন নোটিশ নেই।</p>";
+        return;
+      }
+      list.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "notice-card";
+        const formattedDate = new Date(item.date).toLocaleDateString('bn-BD', {
+          year: 'numeric', month: 'long', day: 'numeric'
+        });
+        card.innerHTML = `
+          <div class="notice-date">তারিখ: ${formattedDate}</div>
+          <div class="notice-title">${item.title}</div>
+          <div>${item.details}</div>
+        `;
+        board.appendChild(card);
+      });
+    }
+
+    if (scriptURL === "YOUR_WEB_APP_URL_HERE") {
+      renderNotices(fallbackNotices);
+    } else {
+      fetch(scriptURL)
+        .then(res => res.json())
+        .then(data => renderNotices(data))
+        .catch(() => renderNotices(fallbackNotices));
+    }
+  </script>
+
+</body>
+</html>
