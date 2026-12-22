@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>মোল্লাপাড়া অটো ইজি বাইক সমিতি | অনলাইন সিস্টেম</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--navy:#12304a;--teal:#087f78;--bg:#f3f6f8;--ink:#172b3a;--muted:#6b7c89;--line:#e2e9ed;--white:#fff;--danger:#c93b3b;--warn:#d97706}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{background:linear-gradient(115deg,#12304a,#087f78);color:#fff;padding:20px 24px}
+.head{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{height:48px;width:48px;border-radius:14px;background:#ffffff20;display:grid;place-items:center;font-size:25px}
+h1{font-size:clamp(18px,3vw,25px);margin:0}
+.sub{font-size:13px;opacity:.85;margin-top:4px}
+.pill{border:1px solid #ffffff70;border-radius:99px;padding:7px 12px;font-size:12px;white-space:nowrap}
+.wrap{max-width:1200px;margin:22px auto;padding:0 16px;display:grid;grid-template-columns:220px 1fr;gap:18px}
+nav,.panel,.stat{background:var(--white);border:1px solid var(--line);border-radius:15px}
+nav{padding:12px;height:max-content;position:sticky;top:12px}
+nav button{display:flex;width:100%;border:0;background:transparent;padding:12px 13px;text-align:left;border-radius:10px;color:#405564;font:inherit;cursor:pointer;gap:10px;align-items:center}
+nav button.active,nav button:hover{background:#eaf5f3;color:#076e68;font-weight:650}
+main{min-width:0}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 0 16px;flex-wrap:wrap}
+h2{font-size:21px;margin:0}
+.muted{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{padding:16px}
+.stat .label{font-size:13px;color:var(--muted)}
+.stat strong{display:block;font-size:24px;margin-top:7px}
+.stat small{color:var(--teal);font-size:12px}
+.panel{padding:17px;margin-bottom:15px}
+.panel h3{font-size:16px;margin:0 0 13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;background:#fafcfd}
+button,.btn{cursor:pointer}
+.primary{border:0;background:var(--teal);color:#fff;border-radius:9px;padding:9px 13px;font:inherit;font-size:13px}
+.secondary{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;font:inherit;color:var(--ink);font-size:13px}
+.danger-btn{border:0;background:#fdecec;color:var(--danger);border-radius:7px;padding:5px 9px;font:inherit;font-size:12px}
+.edit-btn{border:0;background:#eaf5f3;color:var(--teal);border-radius:7px;padding:5px 9px;font:inherit;font-size:12px;margin-right:4px}
+input,select,textarea{font:inherit;border:1px solid #d7e1e6;border-radius:9px;padding:10px;width:100%;background:#fff;font-size:14px}
+.formrow{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+.notice{padding:12px;border:1px solid var(--line);border-radius:10px;margin:9px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.notice b{display:block;margin-bottom:4px}
+.hidden{display:none!important}
+.tag{font-size:11px;background:#e8f5f2;color:#08756e;padding:4px 8px;border-radius:20px;display:inline-block}
+.tag-warn{background:#fef3c7;color:#b45309}
+.tag-danger{background:#fee2e2;color:#b91c1c}
+.card{border:1px dashed #9db6bf;border-radius:14px;padding:18px;max-width:440px;background:linear-gradient(120deg,#fff,#f0f8f7)}
+.cardhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px}
+.cardbody{display:flex;justify-content:space-between;gap:12px;padding-top:13px;align-items:center}
+.cardbody p{margin:4px 0}
+.qr{width:96px;height:96px;border:1px solid var(--line);border-radius:8px;padding:5px;background:#fff;display:grid;place-items:center;flex-shrink:0}
+.actions-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 0 28px}
+@media(max-width:850px){
+  .wrap{grid-template-columns:1fr}
+  nav{position:static;display:flex;overflow:auto;gap:4px}
+  nav button{white-space:nowrap;width:auto}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+  header{padding:16px}
+  .pill{display:none}
+  .grid2,.formrow{grid-template-columns:1fr}
+  .stats{gap:8px}
+  .stat{padding:12px}
+  .stat strong{font-size:20px}
+  table{font-size:12px}
+}
+@media print{
+  header,nav,footer,.no-print{display:none!important}
+  .wrap{display:block;margin:0;padding:0}
+  .panel{border:0;box-shadow:none;padding:0}
+  body.printing-card .page:not(#cards){display:none!important}
+  body.printing-card #cards .topline, body.printing-card #cards .card-controls{display:none!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="head">
+    <div class="brand">
+      <div class="logo">🛺</div>
+      <div>
+        <h1>মোল্লাপাড়া অটো ইজি বাইক সমিতি</h1>
+        <div class="sub">অনলাইন ব্যবস্থাপনা সিস্টেম</div>
+      </div>
+    </div>
+    <div class="pill" id="authBadge">পূর্ণাঙ্গ সিস্টেম (স্বয়ংক্রিয় সেভ)</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav aria-label="প্রধান মেনু">
+    <button class="active" data-page="dashboard">▦ ড্যাশবোর্ড</button>
+    <button data-page="members">♙ সদস্য তালিকা</button>
+    <button data-page="accounts">৳ চাঁদা ও হিসাব</button>
+    <button data-page="cards">▣ সদস্য কার্ড ও QR</button>
+    <button data-page="notices">▤ নোটিশ বোর্ড</button>
+    <button data-page="reports">▥ মাসিক রিপোর্ট</button>
+    <button data-page="settings">⚙ ব্যাকআপ ও সেটিংস</button>
+  </nav>
+
+  <main>
+    <!-- ড্যাশবোর্ড -->
+    <section id="dashboard" class="page">
+      <div class="topline">
+        <div>
+          <h2>ড্যাশবোর্ড</h2>
+          <div class="muted">সমিতির সার্বিক কার্যক্রমের লাইভ চিত্র</div>
+        </div>
+        <span class="tag">স্বাগতম</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="label">মোট সদস্য</div><strong id="totalMembers">০</strong><small>নিবন্ধিত সদস্য</small></div>
+        <div class="stat"><div class="label">মোট জমা / আয়</div><strong id="totalIncome">৳ ০</strong><small>চাঁদা ও অন্যান্য আয়</small></div>
+        <div class="stat"><div class="label">মোট খরচ</div><strong id="totalExpense">৳ ০</strong><small>সমিতির ব্যয়</small></div>
+        <div class="stat"><div class="label">বর্তমান তহবিল</div><strong id="netBalance">৳ ০</strong><small id="totalDueLabel">বকেয়া: ৳ ০</small></div>
+      </div>
+      <div class="grid2">
+        <div class="panel">
+          <h3>সাম্প্রতিক নোটিশ</h3>
+          <div id="dashNotices"></div>
+        </div>
+        <div class="panel">
+          <h3>দ্রুত কাজ</h3>
+          <p class="muted">নিচের বাটনগুলো থেকে সরাসরি সদস্য যোগ, হিসাব এন্ট্রি বা কার্ড তৈরি করুন। আপনার সব তথ্য ব্রাউজারে স্বয়ংক্রিয়ভাবে সেভ থাকবে।</p>
+          <div class="actions-bar">
+            <button class="primary" onclick="showPage('members')">+ সদস্য যোগ</button>
+            <button class="secondary" onclick="showPage('accounts')">৳ হিসাব লিখুন</button>
+            <button class="secondary" onclick="showPage('cards')">▣ QR কার্ড</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- সদস্য তালিকা -->
+    <section id="members" class="page hidden">
+      <div class="topline">
+        <div>
+          <h2>সদস্য তালিকা</h2>
+          <div class="muted">সদস্যের তথ্য যোগ, এডিট ও সংরক্ষণ</div>
+        </div>
+        <button class="primary" onclick="toggleMemberForm()">+ নতুন সদস্য যোগ</button>
+      </div>
+      <div id="memberForm" class="panel hidden">
+        <h3 id="memberFormTitle">নতুন সদস্যের তথ্য</h3>
+        <input type="hidden" id="editMemberId">
+        <div class="formrow">
+          <div class="field"><label>সদস্যের নাম *</label><input id="mName" placeholder="পূর্ণ নাম"></div>
+          <div class="field"><label>মোবাইল নম্বর *</label><input id="mPhone" placeholder="01XXXXXXXXX"></div>
+          <div class="field"><label>ঠিকানা</label><input id="mAddress" placeholder="গ্রাম/এলাকা"></div>
+          <div class="field"><label>গাড়ির নম্বর</label><input id="mVehicle" placeholder="যদি থাকে"></div>
+        </div>
+        <div class="actions-bar">
+          <button class="primary" onclick="saveMember()">সংরক্ষণ করুন</button>
+          <button class="secondary" onclick="cancelMemberEdit()">বাতিল</button>
+        </div>
+      </div>
+      <div class="panel">
+        <input id="search" placeholder="নাম, আইডি বা মোবাইল নম্বর দিয়ে খুঁজুন..." oninput="renderMembers()">
+        <div style="overflow:auto;margin-top:10px">
+          <table>
+            <thead><tr><th>আইডি</th><th>নাম</th><th>মোবাইল</th><th>গাড়ি / ঠিকানা</th><th>অ্যাকশন</th></tr></thead>
+            <tbody id="memberRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- চাঁদা ও হিসাব -->
+    <section id="accounts" class="page hidden">
+      <div class="topline">
+        <div>
+          <h2>চাঁদা ও আয়-ব্যয়ের হিসাব</h2>
+          <div class="muted">আয়, ব্যয় ও বকেয়া এন্ট্রি</div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>নতুন হিসাব যোগ করুন</h3>
+        <div class="formrow">
+          <div class="field">
+            <label>হিসাবের ধরন</label>
+            <select id="aType">
+              <option value="চাঁদা / আয়">চাঁদা / আয়</option>
+              <option value="খরচ">খরচ</option>
+              <option value="বকেয়া">বকেয়া</option>
+            </select>
+          </div>
+          <div class="field"><label>টাকার পরিমাণ (৳) *</label><input id="aAmount" type="number" min="1" placeholder="যেমন ৫০০"></div>
+          <div class="field"><label>সদস্য (ঐচ্ছিক)</label><select id="aMember"><option value="">সাধারণ / প্রযোজ্য নয়</option></select></div>
+          <div class="field"><label>তারিখ</label><input id="aDate" type="date"></div>
+        </div>
+        <div class="field" style="margin-bottom:10px"><label>বিবরণ</label><input id="aNote" placeholder="কিসের টাকা (যেমন: জানুয়ারি মাসের চাঁদা)"></div>
+        <button class="primary" onclick="addEntry()">হিসাব সংরক্ষণ</button>
+      </div>
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap">
+          <h3 style="margin:0">সকল হিসাবের তালিকা</h3>
+          <select id="filterType" onchange="renderEntries()" style="width:auto;padding:6px 10px">
+            <option value="">সব ধরন</option>
+            <option value="চাঁদা / আয়">চাঁদা / আয়</option>
+            <option value="খরচ">খরচ</option>
+            <option value="বকেয়া">বকেয়া</option>
+          </select>
+        </div>
+        <div style="overflow:auto">
+          <table>
+            <thead><tr><th>তারিখ</th><th>ধরন</th><th>বিবরণ / সদস্য</th><th>টাকা</th><th>অ্যাকশন</th></tr></thead>
+            <tbody id="accountRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- সদস্য কার্ড ও QR -->
+    <section id="cards" class="page hidden">
+      <div class="topline">
+        <div>
+          <h2>ডিজিটাল সদস্য কার্ড ও QR</h2>
+          <div class="muted">বাস্তব স্ক্যানযোগ্য QR কোডসহ সদস্য কার্ড</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="card-controls">
+          <p class="muted">সদস্য নির্বাচন করলে তার আসল QR কোডসহ কার্ড তৈরি হবে। যেকোনো ফোনের ক্যামেরা দিয়ে স্ক্যান করলে সদস্যের তথ্য দেখাবে।</p>
+          <div class="field" style="max-width:360px">
+            <label>সদস্য নির্বাচন</label>
+            <select id="cardMember" onchange="renderCard()">
+              <option value="">সদস্য নির্বাচন করুন</option>
+            </select>
+          </div>
+        </div>
+        <div id="memberCard" style="margin-top:16px"></div>
+        <div id="cardPrintWrap" class="actions-bar hidden no-print">
+          <button class="primary" onclick="printCard()">🖨️ কার্ড প্রিন্ট / PDF সেভ করুন</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- নোটিশ বোর্ড -->
+    <section id="notices" class="page hidden">
+      <div class="topline">
+        <div>
+          <h2>নোটিশ বোর্ড</h2>
+          <div class="muted">সমিতির ঘোষণা ও বিজ্ঞপ্তি</div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>নতুন নোটিশ প্রকাশ করুন</h3>
+        <div class="field"><label>শিরোনাম *</label><input id="nTitle" placeholder="নোটিশের শিরোনাম"></div>
+        <div class="field" style="margin:10px 0"><label>বিস্তারিত *</label><textarea id="nBody" rows="2" placeholder="নোটিশের বিবরণ"></textarea></div>
+        <button class="primary" onclick="addNotice()">নোটিশ প্রকাশ</button>
+      </div>
+      <div class="panel">
+        <h3>প্রকাশিত নোটিশ</h3>
+        <div id="noticeList"></div>
+      </div>
+    </section>
+
+    <!-- মাসিক রিপোর্ট -->
+    <section id="reports" class="page hidden">
+      <div class="topline">
+        <div>
+          <h2>আয়-ব্যয়ের রিপোর্ট</h2>
+          <div class="muted">সারাংশ ও প্রিন্ট / PDF</div>
+        </div>
+        <button class="primary no-print" onclick="printReport()">🖨️ PDF / প্রিন্ট করুন</button>
+      </div>
+      <div class="panel">
+        <h3>আর্থিক সারাংশ</h3>
+        <div id="reportSummary" style="font-size:15px;line-height:1.8"></div>
+      </div>
+      <div class="panel">
+        <h3>বিস্তারিত হিসাব বিবরণী</h3>
+        <div style="overflow:auto">
+          <table>
+            <thead><tr><th>তারিখ</th><th>ধরন</th><th>বিবরণ / সদস্য</th><th>টাকা</th></tr></thead>
+            <tbody id="reportRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ব্যাকআপ ও সেটিংস -->
+    <section id="settings" class="page hidden">
+      <div class="topline">
+        <div>
+          <h2>ব্যাকআপ ও সেটিংস</h2>
+          <div class="muted">আপনার ডেটা নিরাপদে সংরক্ষণ ও স্থানান্তর করুন</div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="panel">
+          <h3>ডেটা ব্যাকআপ (ডাউনলোড)</h3>
+          <p class="muted">সকল সদস্য, হিসাব ও নোটিশের একটি ব্যাকআপ ফাইল ফোনে বা কম্পিউটারে সেভ করে রাখুন।</p>
+          <button class="primary" onclick="exportBackup()">⬇ ব্যাকআপ ডাউনলোড (.json)</button>
+        </div>
+        <div class="panel">
+          <h3>ব্যাকআপ রিস্টোর (আপলোড)</h3>
+          <p class="muted">আগে সেভ করা ব্যাকআপ ফাইল সিলেক্ট করে সব তথ্য ফিরিয়ে আনুন।</p>
+          <input type="file" id="importFile" accept=".json" onchange="importBackup(event)" style="margin-bottom:8px">
+        </div>
+      </div>
+      <div class="panel">
+        <h3>সতর্কতা: সব ডেটা মুছুন</h3>
+        <p class="muted">সিস্টেম নতুন করে শুরু করতে চাইলে সব সংরক্ষিত তথ্য মুছে ফেলতে পারেন।</p>
+        <button class="danger-btn" onclick="resetAllData()">সব ডেটা রিসেট করুন</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>© মোল্লাপাড়া অটো ইজি বাইক সমিতি · অনলাইন ব্যবস্থাপনা সিস্টেম</footer>
+
+<script>
+const STORAGE_KEY = 'mollapara_samiti_data_v1';
+
+let state = {
+  members: [],
+  entries: [],
+  notices: [
+    { id: 1, t: 'সমিতির অনলাইন সিস্টেম চালু হয়েছে', b: 'সদস্যদের তথ্য, চাঁদার হিসাব ও QR কার্ড এখন এখান থেকেই পরিচালনা করা যাবে।', date: new Date().toISOString().slice(0,10) }
+  ]
+};
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.members)) state = parsed;
+    }
+  } catch (e) { console.error(e); }
+}
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  refreshAll();
+}
+
+function bn(n) {
+  return String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+}
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.page === id));
+}
+
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => showPage(b.dataset.page)));
+
+// --- সদস্য ব্যবস্থাপনা ---
+function toggleMemberForm() {
+  cancelMemberEdit();
+  document.getElementById('memberForm').classList.toggle('hidden');
+}
+
+function cancelMemberEdit() {
+  document.getElementById('editMemberId').value = '';
+  document.getElementById('memberFormTitle').textContent = 'নতুন সদস্যের তথ্য';
+  mName.value = mPhone.value = mAddress.value = mVehicle.value = '';
+  document.getElementById('memberForm').classList.add('hidden');
+}
+
+function saveMember() {
+  const name = mName.value.trim();
+  const phone = mPhone.value.trim();
+  if (!name || !phone) { alert('নাম ও মোবাইল নম্বর অবশ্যই লিখুন।'); return; }
+  const editId = document.getElementById('editMemberId').value;
+
+  if (editId) {
+    const m = state.members.find(x => x.id === editId);
+    if (m) {
+      m.name = name; m.phone = phone;
+      m.address = mAddress.value.trim(); m.vehicle = mVehicle.value.trim();
+    }
+  } else {
+    const nextNum = state.members.length ? Math.max(...state.members.map(x => parseInt(x.id.replace('M','')) || 0)) + 1 : 1;
+    state.members.push({
+      id: 'M' + String(nextNum).padStart(3, '0'),
+      name, phone,
+      address: mAddress.value.trim(),
+      vehicle: mVehicle.value.trim()
+    });
+  }
+  cancelMemberEdit();
+  saveData();
+}
+
+function editMember(id) {
+  const m = state.members.find(x => x.id === id);
+  if (!m) return;
+  document.getElementById('editMemberId').value = m.id;
+  document.getElementById('memberFormTitle').textContent = 'সদস্যের তথ্য এডিট করুন (' + m.id + ')';
+  mName.value = m.name; mPhone.value = m.phone;
+  mAddress.value = m.address || ''; mVehicle.value = m.vehicle || '';
+  document.getElementById('memberForm').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function deleteMember(id) {
+  if (!confirm('আপনি কি নিশ্চিতভাবে এই সদস্যকে মুছে ফেলতে চান?')) return;
+  state.members = state.members.filter(x => x.id !== id);
+  saveData();
+}
+
+function renderMembers() {
+  const q = (search.value || '').toLowerCase();
+  const rows = state.members.filter(m => (m.id + ' ' + m.name + ' ' + m.phone + ' ' + (m.vehicle||'')).toLowerCase().includes(q));
+  memberRows.innerHTML = rows.length ? rows.map(m => `
+    <tr>
+      <td><b>${m.id}</b></td>
+      <td>${esc(m.name)}</td>
+      <td>${esc(m.phone)}</td>
+      <td>${esc(m.vehicle || '—')}<br><span class="muted">${esc(m.address || '')}</span></td>
+      <td>
+        <button class="edit-btn" onclick="editMember('${m.id}')">এডিট</button>
+        <button class="danger-btn" onclick="deleteMember('${m.id}')">মুছুন</button>
+      </td>
+    </tr>
+  `).join('') : '<tr><td colspan="5" class="muted">কোনো সদস্য পাওয়া যায়নি।</td></tr>';
+}
+
+function renderSelects() {
+  const opts = state.members.map(m => `<option value="${m.id}">${esc(m.name)} (${m.id})</option>`).join('');
+  const prevCard = cardMember.value;
+  cardMember.innerHTML = '<option value="">সদস্য নির্বাচন করুন</option>' + opts;
+  if (prevCard && state.members.some(m => m.id === prevCard)) cardMember.value = prevCard;
+  aMember.innerHTML = '<option value="">সাধারণ / প্রযোজ্য নয়</option>' + opts;
+}
+
+// --- QR কার্ড ---
+function renderCard() {
+  const m = state.members.find(x => x.id === cardMember.value);
+  const printWrap = document.getElementById('cardPrintWrap');
+  if (!m) {
+    memberCard.innerHTML = '';
+    printWrap.classList.add('hidden');
+    return;
+  }
+
+  memberCard.innerHTML = `
+    <div class="card">
+      <div class="cardhead">
+        <b>🛺 মোল্লাপাড়া অটো ইজি বাইক সমিতি</b>
+        <span class="tag">সদস্য কার্ড</span>
+      </div>
+      <div class="cardbody">
+        <div>
+          <b style="font-size:16px">${esc(m.name)}</b>
+          <p class="muted">সদস্য আইডি: <b>${m.id}</b></p>
+          <p class="muted">মোবাইল: ${esc(m.phone)}</p>
+          <p class="muted">ঠিকানা: ${esc(m.address || '—')}</p>
+          ${m.vehicle ? `<p class="muted">গাড়ির নং: ${esc(m.vehicle)}</p>` : ''}
+        </div>
+        <div id="qrBox" class="qr"></div>
+      </div>
+    </div>
+  `;
+  printWrap.classList.remove('hidden');
+
+  const qrText = `মোল্লাপাড়া অটো সমিতি\nআইডি: ${m.id}\nনাম: ${m.name}\nমোবাইল: ${m.phone}${m.vehicle ? '\nগাড়ি: ' + m.vehicle : ''}`;
+  if (typeof QRCode !== 'undefined') {
+    new QRCode(document.getElementById('qrBox'), {
+      text: qrText,
+      width: 84,
+      height: 84,
+      colorDark: '#12304a',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  } else {
+    document.getElementById('qrBox').innerHTML = '<span style="font-size:10px;text-align:center">ইন্টারনেট সংযোগ প্রয়োজন</span>';
+  }
+}
+
+function printCard() {
+  document.body.classList.add('printing-card');
+  window.print();
+  document.body.classList.remove('printing-card');
+}
+
+function printReport() {
+  document.body.classList.remove('printing-card');
+  window.print();
+}
+
+// --- হিসাব ও চাঁদা ---
+function addEntry() {
+  const amount = Number(aAmount.value);
+  if (!amount || amount < 1) { alert('সঠিক টাকার পরিমাণ লিখুন।'); return; }
+  const mem = state.members.find(x => x.id === aMember.value);
+  state.entries.unshift({
+    id: Date.now(),
+    type: aType.value,
+    amount,
+    memberName: mem ? `${mem.name} (${mem.id})` : '',
+    note: aNote.value.trim(),
+    date: aDate.value || new Date().toISOString().slice(0, 10)
+  });
+  aAmount.value = ''; aNote.value = ''; aMember.value = '';
+  saveData();
+}
+
+function deleteEntry(id) {
+  if (!confirm('এই হিসাবটি মুছে ফেলবেন?')) return;
+  state.entries = state.entries.filter(x => x.id !== id);
+  saveData();
+}
+
+function renderEntries() {
+  const ft = filterType.value;
+  const list = ft ? state.entries.filter(e => e.type === ft) : state.entries;
+  accountRows.innerHTML = list.length ? list.map(e => {
+    const badgeClass = e.type === 'খরচ' ? 'tag tag-danger' : (e.type === 'বকেয়া' ? 'tag tag-warn' : 'tag');
+    return `
+      <tr>
+        <td>${e.date}</td>
+        <td><span class="${badgeClass}">${esc(e.type)}</span></td>
+        <td>${esc(e.note || '—')}${e.memberName ? `<br><span class="muted">${esc(e.memberName)}</span>` : ''}</td>
+        <td><b>৳ ${bn(e.amount)}</b></td>
+        <td><button class="danger-btn" onclick="deleteEntry(${e.id})">মুছুন</button></td>
+      </tr>
+    `;
+  }).join('') : '<tr><td colspan="5" class="muted">কোনো হিসাব নেই।</td></tr>';
+
+  reportRows.innerHTML = state.entries.length ? state.entries.map(e => `
+    <tr>
+      <td>${e.date}</td>
+      <td>${esc(e.type)}</td>
+      <td>${esc(e.note || '—')}${e.memberName ? ' — ' + esc(e.memberName) : ''}</td>
+      <td>৳ ${bn(e.amount)}</td>
+    </tr>
+  `).join('') : '<tr><td colspan="4" class="muted">কোনো হিসাব নেই।</td></tr>';
+
+  const income = state.entries.filter(e => e.type === 'চাঁদা / আয়').reduce((s, e) => s + e.amount, 0);
+  const expense = state.entries.filter(e => e.type === 'খরচ').reduce((s, e) => s + e.amount, 0);
+  const due = state.entries.filter(e => e.type === 'বকেয়া').reduce((s, e) => s + e.amount, 0);
+  const balance = income - expense;
+
+  totalMembers.textContent = bn(state.members.length);
+  totalIncome.textContent = '৳ ' + bn(income);
+  totalExpense.textContent = '৳ ' + bn(expense);
+  netBalance.textContent = '৳ ' + bn(balance);
+  totalDueLabel.textContent = 'মোট বকেয়া: ৳ ' + bn(due);
+
+  reportSummary.innerHTML = `
+    <div>মোট নিবন্ধিত সদস্য: <b>${bn(state.members.length)} জন</b></div>
+    <div>মোট জমা / আয়: <b>৳ ${bn(income)}</b></div>
+    <div>মোট খরচ: <b>৳ ${bn(expense)}</b></div>
+    <div>বর্তমান তহবিল (অবশিষ্ট): <b>৳ ${bn(balance)}</b></div>
+    <div>মোট বকেয়া: <b>৳ ${bn(due)}</b></div>
+  `;
+}
+
+// --- নোটিশ বোর্ড ---
+function addNotice() {
+  const t = nTitle.value.trim(), b = nBody.value.trim();
+  if (!t || !b) { alert('শিরোনাম ও বিবরণ লিখুন।'); return; }
+  state.notices.unshift({ id: Date.now(), t, b, date: new Date().toISOString().slice(0, 10) });
+  nTitle.value = ''; nBody.value = '';
+  saveData();
+}
+
+function deleteNotice(id) {
+  state.notices = state.notices.filter(n => n.id !== id);
+  saveData();
+}
+
+function renderNotices() {
+  const html = state.notices.length ? state.notices.map(n => `
+    <div class="notice">
+      <div>
+        <b>${esc(n.t)}</b>
+        <span class="muted">${esc(n.b)}</span>
+        <div class="muted" style="font-size:11px;margin-top:4px">${n.date || ''}</div>
+      </div>
+      <button class="danger-btn" onclick="deleteNotice(${n.id})">মুছুন</button>
+    </div>
+  `).join('') : '<p class="muted">কোনো নোটিশ নেই।</p>';
+  noticeList.innerHTML = html;
+
+  dashNotices.innerHTML = state.notices.slice(0, 3).map(n => `
+    <div class="notice" style="display:block">
+      <b>${esc(n.t)}</b>
+      <span class="muted">${esc(n.b)}</span>
+    </div>
+  `).join('') || '<p class="muted">কোনো নোটিশ নেই।</p>';
+}
+
+// --- ব্যাকআপ ও রিস্টোর ---
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'mollapara-samiti-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+  a.click();
+}
+
+function importBackup(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (!parsed || !Array.isArray(parsed.members)) throw new Error('Invalid');
+      state = parsed;
+      saveData();
+      alert('ব্যাকআপ সফলভাবে রিস্টোর হয়েছে!');
+    } catch {
+      alert('সঠিক ব্যাকআপ (.json) ফাইল নির্বাচন করুন।');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function resetAllData() {
+  if (!confirm('সতর্কতা! সব সদস্য, হিসাব ও নোটিশ স্থায়ীভাবে মুছে যাবে। আপনি কি নিশ্চিত?')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  state = { members: [], entries: [], notices: [] };
+  saveData();
+}
+
+function refreshAll() {
+  renderMembers();
+  renderSelects();
+  renderCard();
+  renderEntries();
+  renderNotices();
+}
+
+document.getElementById('aDate').value = new Date().toISOString().slice(0, 10);
+loadData();
+refreshAll();
+</script>
+
+<!-- Firebase SDK (Compat) + Live Sync -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="./firebase-config.js"></script>
+<script>
+(function() {
+  const FB_KEY = 'mollapara_fb_cfg_v1';
+  let db = null;
+  let cloudConnected = false;
+  let unsubscribeDoc = null;
+
+  // Settings panel-এ Firebase config ইনপুট ও স্ট্যাটাস UI যুক্ত করা
+  const settingsSection = document.getElementById('settings');
+  if (settingsSection) {
+    const fbPanel = document.createElement('div');
+    fbPanel.className = 'panel';
+    fbPanel.innerHTML = `
+      <h3>Firebase লাইভ ক্লাউড সিঙ্ক (mollapara-samiti)</h3>
+      <p class="muted">একাধিক ফোন থেকে একই ডেটা দেখতে ও আপডেট করতে নিচে আপনার <b>firebaseConfig</b> (JSON বা JS অবজেক্ট) বসিয়ে সংযুক্ত করুন। রিপোজিটরিতে <code>firebase-config.js</code> থাকলে তা স্বয়ংক্রিয়ভাবে ব্যবহার হবে।</p>
+      <div class="field" style="margin-bottom:8px">
+        <label>Firebase Config</label>
+        <textarea id="fbConfigInput" rows="5" placeholder='{"apiKey":"...","authDomain":"mollapara-samiti.firebaseapp.com","projectId":"mollapara-samiti","storageBucket":"...","messagingSenderId":"...","appId":"..."}'></textarea>
+      </div>
+      <div class="actions-bar">
+        <button class="primary" id="fbConnectBtn" type="button">ক্লাউডে সংযুক্ত করুন</button>
+        <button class="secondary" id="fbPushBtn" type="button">লোকাল ডেটা ক্লাউডে পাঠান</button>
+        <button class="secondary" id="fbClearBtn" type="button">কনফিগ মুছুন</button>
+      </div>
+      <div id="fbStatus" class="muted" style="margin-top:8px">স্ট্যাটাস: লোকাল মোড (Firebase সংযুক্ত নয়)</div>
+    `;
+    settingsSection.insertBefore(fbPanel, settingsSection.firstChild.nextSibling);
+  }
+
+  function setStatus(msg, ok) {
+    const el = document.getElementById('fbStatus');
+    const badge = document.getElementById('authBadge');
+    if (el) el.textContent = 'স্ট্যাটাস: ' + msg;
+    if (badge) badge.textContent = ok ? 'লাইভ ক্লাউড চালু' : 'লোকাল মোড (স্বয়ংক্রিয় সেভ)';
+  }
+
+  function parseConfigText(raw) {
+    if (!raw) return null;
+    const trimmed = raw.trim();
+    try {
+      return JSON.parse(trimmed);
+    } catch (_) {}
+    const match = trimmed.match(/\{[\s\S]*\}/);
+    if (!match) return null;
+    const normalized = match[0]
+      .replace(/([{,\s])([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+      .replace(/'/g, '"')
+      .replace(/,\s*}/g, '}');
+    try {
+      return JSON.parse(normalized);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function startFirestoreSync(cfg) {
+    if (!cfg || !cfg.apiKey || !cfg.projectId || typeof firebase === 'undefined') return false;
+    try {
+      if (!firebase.apps.length) {
+        firebase.initializeApp(cfg);
+      }
+      db = firebase.firestore();
+      const docRef = db.collection('samiti').doc('mollapara_state');
+
+      if (unsubscribeDoc) unsubscribeDoc();
+      unsubscribeDoc = docRef.onSnapshot(snap => {
+        if (snap.exists) {
+          const data = snap.data();
+          if (data && Array.isArray(data.members)) {
+            state = {
+              members: data.members || [],
+              entries: data.entries || [],
+              notices: data.notices || []
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            refreshAll();
+          }
+        } else {
+          docRef.set(state, { merge: true }).catch(() => {});
+        }
+      }, err => {
+        setStatus('সংযোগ ত্রুটি: ' + err.message, false);
+      });
+
+      cloudConnected = true;
+      setStatus('সংযুক্ত (' + cfg.projectId + ')', true);
+      return true;
+    } catch (e) {
+      setStatus('ইনিশিয়ালাইজ ব্যর্থ: ' + e.message, false);
+      return false;
+    }
+  }
+
+  // saveData ওভাররাইড করে লোকাল + ক্লাউড উভয় জায়গায় সেভ করা
+  const origSaveData = window.saveData;
+  window.saveData = function() {
+    if (typeof origSaveData === 'function') origSaveData();
+    if (cloudConnected && db) {
+      db.collection('samiti').doc('mollapara_state').set({
+        members: state.members || [],
+        entries: state.entries || [],
+        notices: state.notices || [],
+        updatedAt: new Date().toISOString()
+      }, { merge: true }).catch(err => {
+        setStatus('ক্লাউডে সেভ হয়নি: ' + err.message, false);
+      });
+    }
+  };
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const input = document.getElementById('fbConfigInput');
+    const savedRaw = localStorage.getItem(FB_KEY);
+    const candidateCfg =
+      (window.firebaseConfig && window.firebaseConfig.apiKey ? window.firebaseConfig : null) ||
+      (window.__FIREBASE_CONFIG__ && window.__FIREBASE_CONFIG__.apiKey ? window.__FIREBASE_CONFIG__ : null) ||
+      parseConfigText(savedRaw);
+
+    if (input && savedRaw) input.value = savedRaw;
+
+    if (candidateCfg) {
+      if (input && !input.value) input.value = JSON.stringify(candidateCfg, null, 2);
+      startFirestoreSync(candidateCfg);
+    }
+
+    const connectBtn = document.getElementById('fbConnectBtn');
+    const pushBtn = document.getElementById('fbPushBtn');
+    const clearBtn = document.getElementById('fbClearBtn');
+
+    if (connectBtn) {
+      connectBtn.addEventListener('click', () => {
+        const cfg = parseConfigText(input ? input.value : '');
+        if (!cfg || !cfg.apiKey || !cfg.projectId) {
+          alert('সঠিক firebaseConfig দিন (apiKey ও projectId আবশ্যক)।');
+          return;
+        }
+        localStorage.setItem(FB_KEY, JSON.stringify(cfg, null, 2));
+        if (!startFirestoreSync(cfg)) {
+          alert('Firebase সংযোগ করা যায়নি। কনফিগ যাচাই করুন।');
+        }
+      });
+    }
+
+    if (pushBtn) {
+      pushBtn.addEventListener('click', () => {
+        if (!cloudConnected || !db) {
+          alert('আগে ক্লাউডে সংযুক্ত করুন।');
+          return;
+        }
+        db.collection('samiti').doc('mollapara_state').set({
+          members: state.members || [],
+          entries: state.entries || [],
+          notices: state.notices || [],
+          updatedAt: new Date().toISOString()
+        }, { merge: true }).then(() => alert('লোকাল ডেটা ক্লাউডে পাঠানো হয়েছে!'))
+          .catch(err => alert('ব্যর্থ: ' + err.message));
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        localStorage.removeItem(FB_KEY);
+        if (input) input.value = '';
+        cloudConnected = false;
+        if (unsubscribeDoc) unsubscribeDoc();
+        setStatus('লোকাল মোড (Firebase সংযুক্ত নয়)', false);
+      });
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
