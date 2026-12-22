@@ -2,24 +2,48 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
+    function userDoc(uid) {
+      return get(/databases/$(database)/documents/users/$(uid));
+    }
     function isAdmin() {
       return signedIn()
         && exists(/databases/$(database)/documents/users/$(request.auth.uid))
-        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'
-        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.is_active == true;
+        && userDoc(request.auth.uid).data.role == 'admin'
+        && userDoc(request.auth.uid).data.is_active == true;
     }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
 
     match /users/{uid} {
-      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
-      allow create, update, delete: if false;
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid)
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.is_active == true
+        && (
+          (request.resource.data.role == 'member')
+          || (request.resource.data.role == 'admin'
+              && request.auth.token.email == 'mollaparaautoeasybikesamiti@gmail.com')
+        );
+      allow update: if isAdmin()
+        || (isOwner(uid)
+            && request.resource.data.role == resource.data.role
+            && request.resource.data.is_active == resource.data.is_active
+            && request.resource.data.email == resource.data.email);
+      allow delete: if isAdmin();
     }
 
     match /members/{uid} {
-      allow read: if signedIn();
+      allow read: if isAdmin() || isOwner(uid);
       allow create, update, delete: if isAdmin();
     }
-
     match /dues/{dueId} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.uid == request.auth.uid);
+      allow create, update, delete: if isAdmin();
+    }
+    match /ledger/{entryId} {
+      allow read, write: if isAdmin();
+    }
+    match /notices/{noticeId} {
       allow read: if signedIn();
       allow create, update, delete: if isAdmin();
     }
