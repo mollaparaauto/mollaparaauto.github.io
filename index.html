@@ -101,6 +101,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 0 28px}
     <button class="active" data-page="dashboard">▦ ড্যাশবোর্ড</button>
     <button data-page="members">♙ সদস্য তালিকা</button>
     <button data-page="accounts">৳ চাঁদা ও হিসাব</button>
+    <button data-page="booking">🛺 গাড়ি বুকিং</button>
     <button data-page="cards">▣ সদস্য কার্ড ও QR</button>
     <button data-page="notices">▤ নোটিশ বোর্ড</button>
     <button data-page="reports">▥ মাসিক রিপোর্ট</button>
@@ -216,6 +217,39 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 0 28px}
             <tbody id="accountRows"></tbody>
           </table>
         </div>
+      </div>
+    </section>
+
+    <!-- গাড়ি বুকিং -->
+    <section id="booking" class="page hidden">
+      <div class="topline">
+        <div>
+          <h2>গাড়ি বুকিং</h2>
+          <div class="muted">যাত্রার তথ্য দিয়ে WhatsApp-এ বুকিং অনুরোধ পাঠান</div>
+        </div>
+        <span class="tag">WhatsApp বুকিং</span>
+      </div>
+      <div class="panel">
+        <h3>বুকিংয়ের তথ্য দিন</h3>
+        <form id="bookingForm" onsubmit="sendBooking(event)">
+          <div class="formrow">
+            <div class="field"><label for="bName">যাত্রীর নাম *</label><input id="bName" required maxlength="80" placeholder="আপনার নাম"></div>
+            <div class="field"><label for="bPhone">মোবাইল নম্বর *</label><input id="bPhone" required type="tel" inputmode="tel" maxlength="15" placeholder="01XXXXXXXXX"></div>
+            <div class="field"><label for="bPickup">কোথা থেকে উঠবেন? *</label><input id="bPickup" required maxlength="150" placeholder="যাত্রা শুরুর স্থান"></div>
+            <div class="field"><label for="bDestination">কোথায় যাবেন? *</label><input id="bDestination" required maxlength="150" placeholder="গন্তব্য"></div>
+            <div class="field"><label for="bDate">যাত্রার তারিখ *</label><input id="bDate" type="date" required></div>
+            <div class="field"><label for="bTime">যাত্রার সময় *</label><input id="bTime" type="time" required></div>
+            <div class="field"><label for="bPassengers">যাত্রীর সংখ্যা</label><input id="bPassengers" type="number" min="1" max="6" value="1" required></div>
+            <div class="field"><label for="bNote">অতিরিক্ত তথ্য (ঐচ্ছিক)</label><input id="bNote" maxlength="200" placeholder="বিশেষ কোনো নির্দেশনা"></div>
+          </div>
+          <p class="muted">বুকিং পাঠালে WhatsApp খুলবে। সমিতির পক্ষ থেকে নিশ্চিত না করা পর্যন্ত বুকিংটি চূড়ান্ত নয়। ভাড়া ও গাড়ির প্রাপ্যতা WhatsApp-এ নিশ্চিত করুন।</p>
+          <button class="primary" type="submit">WhatsApp-এ বুকিং পাঠান</button>
+        </form>
+      </div>
+      <div class="panel">
+        <h3>বুকিং যোগাযোগ</h3>
+        <p>WhatsApp: <b>01795227448</b></p>
+        <a class="secondary" style="display:inline-block;text-decoration:none" href="https://wa.me/8801795227448" target="_blank" rel="noopener noreferrer">WhatsApp-এ যোগাযোগ করুন</a>
       </div>
     </section>
 
@@ -439,6 +473,37 @@ function renderSelects() {
   cardMember.innerHTML = '<option value="">সদস্য নির্বাচন করুন</option>' + opts;
   if (prevCard && state.members.some(m => m.id === prevCard)) cardMember.value = prevCard;
   aMember.innerHTML = '<option value="">সাধারণ / প্রযোজ্য নয়</option>' + opts;
+}
+
+// --- গাড়ি বুকিং: WhatsApp-এ বুকিং অনুরোধ পাঠানো ---
+function sendBooking(event) {
+  event.preventDefault();
+  const name = document.getElementById('bName').value.trim();
+  const phone = document.getElementById('bPhone').value.trim();
+  const pickup = document.getElementById('bPickup').value.trim();
+  const destination = document.getElementById('bDestination').value.trim();
+  const date = document.getElementById('bDate').value;
+  const time = document.getElementById('bTime').value;
+  const passengers = document.getElementById('bPassengers').value;
+  const note = document.getElementById('bNote').value.trim();
+  if (!name || !phone || !pickup || !destination || !date || !time || !passengers) {
+    alert('সব আবশ্যক তথ্য পূরণ করুন।');
+    return;
+  }
+  const message = [
+    'মোল্লাপাড়া অটো ইজি বাইক সমিতি - গাড়ি বুকিং অনুরোধ',
+    'যাত্রীর নাম: ' + name,
+    'মোবাইল: ' + phone,
+    'উঠার স্থান: ' + pickup,
+    'গন্তব্য: ' + destination,
+    'তারিখ: ' + date,
+    'সময়: ' + time,
+    'যাত্রীর সংখ্যা: ' + passengers,
+    'অতিরিক্ত তথ্য: ' + (note || 'নেই'),
+    'অনুগ্রহ করে গাড়ির প্রাপ্যতা ও ভাড়া নিশ্চিত করুন।'
+  ].join('\n');
+  const url = 'https://wa.me/8801795227448?text=' + encodeURIComponent(message);
+  window.open(url, '_blank', 'noopener,noreferrer');
 }
 
 // --- QR কার্ড ---
